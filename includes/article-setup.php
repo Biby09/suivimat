@@ -70,7 +70,7 @@ $article_setup_categories_button = $article_setup_categories_button ?? false;
 
                     <!-- Mobile : boutons pleine largeur, « Enregistrer » en premier sous le pouce -->
                     <div class="d-grid gap-2 d-sm-flex justify-content-sm-end">
-                        <button type="submit" class="btn btn-primary btn-lg order-sm-2" data-role="save">Enregistrer et suivant</button>
+                        <button type="submit" class="btn btn-primary order-sm-2" data-role="save">Enregistrer et suivant</button>
                         <button type="button" class="btn btn-outline-secondary order-sm-1" data-role="skip">Retirer de la liste</button>
                     </div>
                 </form>
