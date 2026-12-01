@@ -206,56 +206,215 @@ footer{
     }
 }
 
-/* === HOMEPAGE FEATURES === */
+/* === PAGE D'ACCUEIL (index.php, maquette v2) === */
 
+// Utilisé aussi par la bannière de about.php
 .bg-gradient-primary {
   background: linear-gradient(150deg, $primary 0%, darken($primary, 15%) 100%) !important;
 }
 
-.homepage-feature {
-    padding: 0.5rem 0.25rem;
+// Couleurs propres à la maquette
+$home-blue-light: #9cbae6;       // boutons et première carte « 3 points »
+$home-blue-light-hover: #7599ce; // bouton au survol
+$home-placeholder: #d9d9d9;      // emplacements d'images (en attendant les photos)
+$home-faq-border: #c3c3c3;
+
+// L'accueil commence directement sous le header (pas les 40px des autres pages)
+main.home {
+    margin-top: 0 !important;
 }
 
-.homepage-feature-icon {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 0.625rem;
-    background: rgba($primary, 0.12);
+// Contenu resserré au centre de l'écran (environ les 2/3 d'un écran d'ordinateur), marges de 20px sur mobile.
+// margin-inline: auto centre le bloc : les marges gauche et droite se partagent la place libre
+.home-container {
+    max-width: 1500px;
+    margin-inline: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+// Sections de texte seul (« Gratuit », appel final) : encore plus étroites pour que les lignes restent courtes
+.home-container-narrow {
+    max-width: 680px;
+}
+
+// Espace vertical entre les sections
+.home-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+// Titres de section : 30px gras / texte : 20px léger.
+// font-size() est le mixin « responsive » de Bootstrap : la taille diminue sur les petits écrans
+.home-title {
+    @include font-size(1.625rem);
+    font-weight: 700;
+}
+
+.home-text {
+    @include font-size(1.0625rem);
+    font-weight: 300;
+}
+
+.home-text-narrow {
+    max-width: 38rem;
+}
+
+/* --- Boutons --- */
+// button-variant() et button-outline-variant() sont des mixins de Bootstrap :
+// ils génèrent toutes les couleurs du bouton (normal, survol, clic, désactivé)
+.btn-home,
+.btn-home-outline {
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.btn-home {
+    @include button-variant(
+        $home-blue-light, $home-blue-light,
+        $color: $primary,
+        $hover-background: $home-blue-light-hover, $hover-border: $home-blue-light-hover, $hover-color: $primary,
+        $active-background: $home-blue-light-hover, $active-border: $home-blue-light-hover, $active-color: $primary
+    );
+}
+
+.btn-home-outline {
+    @include button-outline-variant($home-blue-light, $color-hover: $primary);
+}
+
+/* --- Hero --- */
+// Dégradé du noir (en haut à gauche) vers le bleu (en bas à droite)
+.home-hero {
+    background: linear-gradient(120deg, #000000 15%, #1a11a6 80%);
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+.home-hero-title {
+    @include font-size(2.125rem);
+    font-weight: 700;
+}
+
+.home-hero-lead {
+    @include font-size(1.25rem);
+}
+
+/* --- Emplacements d'images --- */
+// Rectangles gris à remplacer par les photos. aspect-ratio : hauteur calculée depuis la largeur
+.home-placeholder {
+    background-color: $home-placeholder;
+    width: 100%;
+}
+
+.home-placeholder-hero {
+    aspect-ratio: 724 / 335;
+}
+
+.home-placeholder-laptop {
+    aspect-ratio: 726 / 390;
+}
+
+// object-fit: cover : la future image remplit le cadre sans être déformée (elle est rognée si besoin)
+.home-step-img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 353 / 318;
+    object-fit: cover;
+}
+
+/* --- SuiviMat en 3 points --- */
+.home-point {
+    height: 100%;
+    min-height: 190px;
+    padding: 2rem 1.25rem;
+    color: $white;
+    text-align: center;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     justify-content: center;
-    margin-bottom: 1rem;
 }
 
-.homepage-feature-icon svg {
-    width: 1.5rem;
-    height: 1.5rem;
-    color: $primary;
+// Grand titre en petites capitales, blanc à 60 % d'opacité
+.home-point-title {
+    @include font-size(2.75rem);
+    font-weight: 700;
+    font-variant: small-caps;
+    color: rgba($white, 0.6);
+    margin-bottom: 0.5rem;
 }
 
-.homepage-feature h3 {
-    margin: 0 0 0.5rem;
-    font-size: 1.05rem;
+.home-point-light {
+    background-color: $home-blue-light;
 }
 
-.homepage-feature p {
-    margin: 0;
-    color: #4b5568;
-    font-size: 0.92rem;
+.home-point-primary {
+    background-color: $primary;
 }
 
-@media (max-width: 991.98px) {
-    .homepage-feature-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+.home-point-secondary {
+    background-color: $secondary;
+}
+
+/* --- Open source --- */
+// Plus petit sur mobile, où il passe sous le texte
+.home-github-logo {
+    width: 100%;
+    max-width: 140px;
+
+    @include media-breakpoint-up(lg) {
+        max-width: 200px;
     }
 }
 
-@media (max-width: 575.98px) {
-    .homepage-feature-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
+/* --- FAQ --- */
+// Cadre arrondi, une ligne de séparation entre chaque question
+.home-faq {
+    border: 1px solid $home-faq-border;
+    border-radius: 25px;
+    overflow: hidden;
+}
+
+.home-faq-item + .home-faq-item {
+    border-top: 1px solid $home-faq-border;
+}
+
+.home-faq-item summary {
+    @include font-size(1.25rem);
+    font-weight: 700;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    list-style: none; // retire le triangle par défaut du navigateur…
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+
+    // … (Safari utilise encore cet ancien pseudo-élément)
+    &::-webkit-details-marker {
+        display: none;
+    }
+
+    // Chevron « > » de la maquette, qui pivote vers le bas quand la question est ouverte
+    &::before {
+        content: ">";
+        font-size: 1rem;
+        transition: transform 0.2s;
     }
 }
+
+.home-faq-item[open] summary::before {
+    transform: rotate(90deg);
+}
+
+.home-faq-item p {
+    padding: 0 1.25rem 1.25rem 2.75rem;
+}
+
+/* --- Appel à l'action final --- */
+.home-cta {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
 // Catégories (includes/category-setup.php) : crayon affiché au survol du nom
 .category-setup-edit-icon {
     opacity: 0;
