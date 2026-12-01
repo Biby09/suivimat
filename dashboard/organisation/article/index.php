@@ -690,7 +690,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/head.php';
 
                     <div class="mb-3">
                         <label for="article-edit-name" class="form-label">Nom de l'objet</label>
-                        <input type="text" class="form-control" id="article-edit-name" name="name" maxlength="100" required>
+                        <input type="text" class="form-control" id="article-edit-name" name="name" maxlength="100" required data-autofocus>
                         <div class="invalid-feedback">Le nom est requis.</div>
                     </div>
 

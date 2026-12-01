@@ -36,4 +36,6 @@ $robots_directive = $robots_directive ?? ($private_path ? 'noindex, nofollow' : 
     <!-- asset() (config/init.php) : ?v=… change à chaque recompilation du CSS, pas d'ancienne version en cache -->
     <link rel="stylesheet" href="<?= asset('/style/css/style.css') ?>">
     <script src="/style/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js" defer></script>
+    <!-- Dialogs : sélection du champ data-autofocus et ouverture du clavier sur mobile -->
+    <script src="<?= asset('/scripts/modal-autofocus.js') ?>" defer></script>
 </head>

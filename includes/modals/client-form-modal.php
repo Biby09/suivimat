@@ -27,7 +27,7 @@ $isEdit = $client_form_mode === 'edit';
                     <div class="col-sm-6">
                         <label for="client-form-firstname" class="form-label">Prénom</label>
                         <!-- value : valeur d'origine, que form.reset() remet à chaque ouverture -->
-                        <input type="text" class="form-control" id="client-form-firstname" name="firstname" maxlength="50" required autocomplete="off"
+                        <input type="text" class="form-control" id="client-form-firstname" name="firstname" maxlength="50" required data-autofocus autocomplete="off"
                             value="<?= $isEdit ? htmlspecialchars($client->getFirstname()) : '' ?>">
                         <div class="invalid-feedback">Le prénom est requis.</div>
                     </div>

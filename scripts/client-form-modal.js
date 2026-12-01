@@ -27,7 +27,6 @@ document.querySelectorAll("[data-role='client-form']").forEach((form) => {
         showMessage(null);
         saveButton.disabled = false;
     });
-    modal.addEventListener("shown.bs.modal", () => form.elements["firstname"].focus());
 
     form.addEventListener("submit", async (e) => {
         e.preventDefault();

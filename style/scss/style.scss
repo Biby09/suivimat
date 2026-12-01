@@ -728,6 +728,16 @@ $app-bottom-nav-height: 64px;
     scroll-margin-top: calc(var(--header-height) + #{map-get($spacers, 3)});
 }
 
+/* === MODALS AVEC CLAVIER (scripts/modal-autofocus.js) === */
+// Sur mobile, un dialog qui contient un champ data-autofocus s'affiche en haut de l'écran au lieu du milieu :
+// la moitié basse reste libre pour le clavier. :has() = « qui contient » (le .modal qui contient un [data-autofocus])
+@include media-breakpoint-down(sm) {
+    .modal:has([data-autofocus]) .modal-dialog-centered {
+        align-items: flex-start;
+        min-height: 0;
+    }
+}
+
 // Titres visés par une ancre (ex. /mentions-legales.php#services-externes) : arrêtés sous le header fixe, pas dessous
 h2[id],
 h3[id] {

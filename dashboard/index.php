@@ -101,7 +101,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/head.php';
                         <form id="create-organisation-form">
                             <div class="mb-3">
                                 <label for="organisation-name" class="form-label">Nom de l'organisation</label>
-                                <input type="text" class="form-control" id="organisation-name" name="organisation_name"
+                                <input type="text" class="form-control" id="organisation-name" name="organisation_name" data-autofocus
                                     maxlength="100" required>
                             </div>
                             <div id="create-organisation-message"></div>

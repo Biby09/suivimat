@@ -186,7 +186,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/head.php';
                         <div data-role="message" aria-live="polite"></div>
                         <p>Cette action est <strong>définitive</strong>. Pour confirmer, saisissez votre mot de passe.</p>
                         <label for="account-delete-password" class="form-label">Mot de passe</label>
-                        <input type="password" class="form-control" id="account-delete-password" name="password" required autocomplete="current-password">
+                        <input type="password" class="form-control" id="account-delete-password" name="password" required data-autofocus autocomplete="current-password">
                         <div class="invalid-feedback">Le mot de passe est requis.</div>
                     </div>
                     <div class="modal-footer py-2">

@@ -15,7 +15,7 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label for="edit-category-name" class="form-label">Nom de la catégorie</label>
-                        <input type="text" class="form-control" id="edit-category-name" name="name" maxlength="50" required>
+                        <input type="text" class="form-control" id="edit-category-name" name="name" maxlength="50" required data-autofocus>
                         <div class="invalid-feedback">Le nom est requis.</div>
                     </div>
 

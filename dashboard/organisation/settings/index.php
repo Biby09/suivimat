@@ -261,7 +261,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/head.php';
                         <strong class="user-select-all"><?= htmlspecialchars($organisation->getName()) ?></strong></p>
                     <label for="delete-organisation-name" class="form-label visually-hidden">Nom de l'organisation</label>
                     <!-- data-expected : le formulaire n'est envoyé que si le nom tapé est exactement celui-ci (scripts/organisation-settings.js) -->
-                    <input type="text" class="form-control" id="delete-organisation-name" name="confirm_name" required autocomplete="off"
+                    <input type="text" class="form-control" id="delete-organisation-name" name="confirm_name" data-autofocus required autocomplete="off"
                         data-expected="<?= htmlspecialchars($organisation->getName()) ?>">
                     <div class="invalid-feedback">Le nom ne correspond pas.</div>
                 </div>
