@@ -143,13 +143,11 @@ $faq = [
                 <h2 class="home-title text-center mb-3">Comment ça marche ?</h2>
                 <ol class="row g-4 list-unstyled mb-0">
                     <li class="col-sm-6 col-lg-3 text-center">
-                        <!-- À remplacer par l'image de l'étape 1 : <img src="/medias/accueil/etape-1.jpg" alt="…" class="home-step-img"> -->
-                        <div class="home-placeholder home-step-img mb-2" aria-hidden="true"></div>
+                        <img src="/medias/mockup/creer-orga.png" alt="Création d'une organisation" class="home-step-img">
                         <p class="home-text mb-0">Créez votre compte et enregistrez votre association.</p>
                     </li>
                     <li class="col-sm-6 col-lg-3 text-center">
-                        <!-- À remplacer par l'image de l'étape 2 : <img src="/medias/accueil/etape-2.jpg" alt="…" class="home-step-img"> -->
-                        <div class="home-placeholder home-step-img mb-2" aria-hidden="true"></div>
+                        <img src="/medias/mockup/coller-etiquette.png" alt="Étiquette SuiviMat collée sur un beamer" class="home-step-img">
                         <p class="home-text mb-0">Téléchargez, imprimez et collez les codes QR sur vos articles de prêt. Impossible d'y apposer les codes QR ? Vous pouvez également y inscrire uniquement le code à 4 caractères afin de les identifier.</p>
                     </li>
                     <li class="col-sm-6 col-lg-3 text-center">
