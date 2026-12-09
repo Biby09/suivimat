@@ -208,7 +208,7 @@ footer{
 
 /* === PAGE D'ACCUEIL (index.php, maquette v2) === */
 
-// Utilisé aussi par la bannière de about.php
+// Bannière en dégradé (classe utilitaire)
 .bg-gradient-primary {
   background: linear-gradient(150deg, $primary 0%, darken($primary, 15%) 100%) !important;
 }
@@ -413,6 +413,48 @@ main.home {
 .home-cta {
     padding-top: 3rem;
     padding-bottom: 3rem;
+}
+
+/* === PAGE À PROPOS (about.php) : reprend les classes home-* de l'accueil === */
+
+// Emplacements d'images propres à cette page (gris, en attendant les photos / mockups)
+.about-placeholder-photo {
+    aspect-ratio: 4 / 3;
+}
+
+// Mockup de téléphone : format portrait, centré et limité en largeur
+.about-placeholder-phone,
+.about-phone {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    margin-inline: auto;
+}
+
+.about-placeholder-phone {
+    aspect-ratio: 9 / 19;
+}
+
+// Les futures photos gardent le même format que leur emplacement
+.about-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+// Cartes des fonctionnalités : même cadre arrondi que la FAQ de l'accueil
+.about-feature {
+    height: 100%;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid $home-faq-border;
+    border-radius: 25px;
+}
+
+.about-feature-title {
+    @include font-size(1.25rem);
+    font-weight: 700;
+    color: $primary;
+    margin-bottom: 0.5rem;
 }
 
 // Catégories (includes/category-setup.php) : crayon affiché au survol du nom
