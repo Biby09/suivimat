@@ -132,8 +132,7 @@ $faq = [
             <div class="container-fluid home-container home-container-narrow">
                 <h2 class="home-title mb-2">Gratuit. Vraiment.</h2>
                 <p class="home-text">SuiviMat est entièrement gratuit pour toute personne ou association qui souhaite mieux suivre son matériel de prêt, et il le restera.</p>
-                <p class="home-text mb-3">Derrière l'outil, il y a des frais d'hébergement et surtout de nombreuses heures de travail bénévole pour le maintenir, le corriger et le faire évoluer. Si SuiviMat vous rend service, vous pouvez soutenir le projet par un don, ou simplement en le faisant connaître autour de vous.</p>
-                <a class="btn btn-home" href="/contact">Soutenir SuiviMat</a>
+                <p class="home-text mb-0">Derrière l'outil, il y a de nombreuses heures de travail bénévole pour le maintenir, le corriger et le faire évoluer. Si SuiviMat vous rend service, le meilleur moyen de soutenir le projet est de le faire connaître autour de vous.</p>
             </div>
         </section>
 

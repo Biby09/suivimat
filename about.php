@@ -173,7 +173,7 @@ $features = [
             <div class="container-fluid home-container home-container-narrow">
                 <h2 class="home-title mb-2">Un projet bénévole</h2>
                 <p class="home-text">SuiviMat est développé et maintenu bénévolement, sur du temps libre. Vos retours sont précieux : une idée, un bug, une fonctionnalité qui vous manque ? Écrivez-nous, chaque message est lu.</p>
-                <p class="home-text mb-4">Si l'outil vous rend service, vous pouvez aussi soutenir le projet par un don ou simplement en parler à d'autres associations.</p>
+                <p class="home-text mb-4">Si l'outil vous rend service, parlez-en à d'autres associations : c'est la meilleure façon de soutenir le projet.</p>
                 <div class="d-flex flex-wrap gap-3 justify-content-center">
                     <a class="btn btn-home" href="/contact">Nous contacter</a>
                     <a class="btn btn-home-outline" href="https://github.com/Biby09/suivimat" target="_blank" rel="noopener noreferrer">Voir sur GitHub</a>
