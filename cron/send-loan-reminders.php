@@ -4,20 +4,23 @@
     Envoyé seulement si l'organisation a activé les rappels (Paramètres › Prêts) et si le client a une adresse e-mail ;
     un seul rappel par prêt (loans.lo_reminder_sent_at), renvoyé si la date de retour change (LoanManager::updateLoan).
 
-    Lancement (ligne de commande uniquement, jamais depuis le navigateur : le dossier cron/ est bloqué par son .htaccess) :
-        php cron/send-loan-reminders.php
+    Lancement :
+    - chez Infomaniak (planificateur de tâches, qui appelle une URL) : api/cron/loan-reminders.php, protégé par une clé ;
+    - en ligne de commande : php cron/send-loan-reminders.php
+    Ce fichier n'est jamais accessible directement depuis le navigateur : le dossier cron/ est bloqué par son .htaccess.
     En local, les e-mails sont écrits dans le journal au lieu d'être envoyés (sendMail(), config/init.php) :
         SERVER_NAME=localhost php cron/send-loan-reminders.php
-    Exemple de configuration cron chez l'hébergeur (tous les jours à 8 h) :
+    Exemple de crontab sur un serveur qui le permet (tous les jours à 8 h) :
         0 8 * * * cd /chemin/du/site && php cron/send-loan-reminders.php
     En production, les identifiants de la base doivent être disponibles en variables d'environnement (DB_HOST, DB_NAME, SMTP_HOST…),
     comme pour le site (config/init.php).
 */
 
 // PHP_SAPI vaut « cli » en ligne de commande : sécurité supplémentaire si le .htaccess n'était pas appliqué
-if (PHP_SAPI !== 'cli') {
+// LOAN_REMINDERS_ALLOWED : définie par api/cron/loan-reminders.php après vérification de la clé secrète
+if (PHP_SAPI !== 'cli' && !defined('LOAN_REMINDERS_ALLOWED')) {
     http_response_code(403);
-    exit('Ce script se lance en ligne de commande.');
+    exit('Accès refusé.');
 }
 
 // En ligne de commande, il n'y a pas de serveur web : DOCUMENT_ROOT est fixé à la racine du site (dossier parent de cron/)
@@ -68,6 +71,11 @@ foreach ($loans as $loan) {
     } else {
         error_log('Rappel non envoyé pour le prêt ' . $loan['id_loan']);
     }
+}
+
+// Erreur signalée au planificateur de tâches, qui peut alors prévenir par e-mail (sans effet en ligne de commande)
+if ($sent < count($loans)) {
+    http_response_code(500);
 }
 
 echo date('Y-m-d H:i') . ' : ' . $sent . ' rappel(s) envoyé(s) sur ' . count($loans) . " prêt(s) à rappeler\n";
