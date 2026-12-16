@@ -14,11 +14,18 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
             </div>
             <div class="modal-body">
-                <p>Cliquez sur le nom d'une catégorie pour la modifier ou la supprimer.</p>
-                <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/category-setup.php'; ?>
+                <p>Cliquez sur le nom d'une catégorie pour la modifier, ou sur × pour la supprimer.</p>
+                <?php
+                $category_setup_in_modal = true;
+                include $_SERVER['DOCUMENT_ROOT'] . '/includes/category-setup.php';
+                ?>
             </div>
             <div class="modal-footer py-2">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Terminer</button>
+                <!-- Formulaire vide : « Terminer » ; formulaire commencé : « Annuler » et « Enregistrer » (scripts/category-setup.js) -->
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" data-role="done">Terminer</button>
+                <button type="button" class="btn btn-outline-secondary" data-role="cancel" hidden>Annuler</button>
+                <!-- form="…" : envoie le formulaire même si le bouton est en dehors de celui-ci -->
+                <button type="submit" form="category-setup-form" class="btn btn-primary" data-role="submit" hidden>Enregistrer</button>
             </div>
         </div>
     </div>

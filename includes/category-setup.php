@@ -1,8 +1,10 @@
 <?php
 /*
     Liste, création, modification et suppression des catégories d'une organisation, avec leurs champs personnalisés.
-    Un clic sur le nom d'une catégorie ouvre le modal de modification.
+    Un clic sur le nom d'une catégorie ouvre le modal de modification ; « × » la supprime (après confirmation).
     Prérequis : $organisation (Organisation) doit être défini avant l'inclusion.
+    Optionnel : $category_setup_in_modal = true si les boutons « Annuler » et « Enregistrer » sont dans le pied du modal
+    (includes/modals/category-setup-modal.php) au lieu d'être sous le formulaire.
     Après chaque création, modification ou suppression, l'événement « categories-changed » est émis sur document
     (detail.categories : liste à jour), par exemple pour recharger un formulaire d'objet.
 */
@@ -10,11 +12,12 @@
 <div id="category-setup" data-organisation-id="<?= $organisation->getId() ?>">
     <ul class="list-group mb-3" data-role="list" aria-live="polite"></ul>
     <p class="text-muted" data-role="empty" hidden>Aucune catégorie pour le moment.</p>
+    <div data-role="list-message" aria-live="polite"></div>
 
     <div class="card">
         <div class="card-body">
             <h3 class="fs-6 mb-3">Nouvelle catégorie</h3>
-            <form data-role="form" novalidate>
+            <form id="category-setup-form" data-role="form" novalidate>
                 <div class="mb-3">
                     <label for="category-setup-name" class="form-label">Nom de la catégorie</label>
                     <input type="text" class="form-control" id="category-setup-name" name="name" maxlength="50" required placeholder="Ex. Tentes">
@@ -38,9 +41,17 @@
 
                 <div data-role="message" aria-live="polite"></div>
 
-                <div class="d-grid d-sm-flex justify-content-sm-end">
-                    <button type="submit" class="btn btn-primary btn-lg" data-role="submit">Créer la catégorie</button>
-                </div>
+                <?php if (empty($category_setup_in_modal)): ?>
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="button" class="btn btn-outline-secondary" data-role="cancel" hidden>Annuler</button>
+                        <button type="submit" class="btn btn-primary" data-role="submit">Enregistrer</button>
+                    </div>
+                <?php else: ?>
+                    <!-- « Enregistrer » (pied du modal) ferme le modal ; ce bouton le garde ouvert pour enchaîner -->
+                    <div class="text-end">
+                        <button type="button" class="btn btn-sm btn-primary" data-role="submit-next" hidden>+ Ajouter une catégorie</button>
+                    </div>
+                <?php endif; ?>
             </form>
         </div>
     </div>
