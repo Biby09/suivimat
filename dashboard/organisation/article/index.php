@@ -165,8 +165,9 @@ $categoryLabel = $categoryPath ? implode(' › ', array_map(fn(Category $categor
  * Boutons d'action : principal (2/3 de la largeur) + menu « Plus d'actions » (1/3).
  * Affichés deux fois : dans la barre du bas sur mobile, sous le nom de l'objet sur grand écran.
  * $dropup : le menu s'ouvre vers le haut (barre en bas de l'écran). $code : code de l'objet (réimpression de l'étiquette).
+ * $ongoingLoan : prêt en cours, pour modifier sa date de retour ; null si aucun.
  */
-function renderActions(string $status, bool $dropup, string $code): void
+function renderActions(string $status, bool $dropup, string $code, ?Loan $ongoingLoan): void
 {
     ?>
     <div class="row g-2">
@@ -186,7 +187,13 @@ function renderActions(string $status, bool $dropup, string $code): void
         <div class="col-4 <?= $dropup ? 'dropup' : 'dropdown' ?>">
             <button type="button" class="btn btn-outline-primary w-100 px-1 text-nowrap" data-bs-toggle="dropdown" aria-expanded="false">Plus d'actions</button>
             <ul class="dropdown-menu dropdown-menu-end shadow">
-                <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#article-edit-modal">Modifier</button></li>
+                <?php if ($ongoingLoan): ?>
+                    <!-- data-due-only : le dialog de prêt ne montre que la date de retour (scripts/article-loan.js) -->
+                    <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#article-loan-modal" data-due-only
+                        data-loan-id="<?= $ongoingLoan->getId() ?>" data-client-id="<?= $ongoingLoan->getClientId() ?>"
+                        data-start-date="<?= $ongoingLoan->getStartDate() ?>" data-due-date="<?= $ongoingLoan->getDueDate() ?>">Modifier la date de retour</button></li>
+                <?php endif; ?>
+                <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#article-edit-modal">Modifier l'article</button></li>
                 <!-- data-reprint-code : le dialog des codes QR s'ouvre en réimpression de ce code (scripts/download-qr-modal.js) -->
                 <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#download-qr-modal" data-reprint-code="<?= htmlspecialchars($code) ?>">Réimprimer l'étiquette</button></li>
                 <?php if ($status === 'Vendu'): ?>
@@ -304,7 +311,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/head.php';
 
             <!-- Grand écran : actions ici ; mobile : dans la barre fixée en bas (fin de page) -->
             <div class="d-none d-lg-block mb-4">
-                <?php renderActions($status, false, $article->getCode()); ?>
+                <?php renderActions($status, false, $article->getCode(), $ongoingLoan); ?>
             </div>
 
             <section aria-labelledby="article-fields-title">
@@ -642,6 +649,8 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/head.php';
                 <div class="modal-body">
                     <div data-role="message" aria-live="polite"></div>
 
+                    <!-- Masqué quand on modifie seulement la date de retour (scripts/article-loan.js) -->
+                    <div data-role="loan-details">
                     <?php
                     // Liste des clients + « + Nouveau client » (comportement : scripts/client-picker.js)
                     $client_picker_id = 'loan';
@@ -653,6 +662,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/head.php';
                         <label for="loan-start-date" class="form-label">Date de sortie</label>
                         <input type="date" class="form-control" id="loan-start-date" name="start_date" required>
                         <div class="invalid-feedback">La date de sortie est requise.</div>
+                    </div>
                     </div>
 
                     <div class="mb-1">
@@ -731,7 +741,7 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/head.php';
 <!-- Mobile : barre d'actions fixée en bas de l'écran (masquée à partir de lg) -->
 <div class="article-action-bar fixed-bottom bg-body border-top shadow-sm d-lg-none">
     <div class="container py-2">
-        <?php renderActions($status, true, $article->getCode()); ?>
+        <?php renderActions($status, true, $article->getCode(), $ongoingLoan); ?>
     </div>
 </div>
 

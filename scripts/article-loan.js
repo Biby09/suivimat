@@ -1,7 +1,9 @@
-// Dialog de prêt de la fiche d'un objet (dashboard/organisation/article/index.php), deux modes :
+// Dialog de prêt de la fiche d'un objet (dashboard/organisation/article/index.php), trois modes :
 // - « Prêter » (bouton principal) : nouveau prêt → api/loan/create-loan.php ;
 // - « Modifier » (prêt en cours dans l'historique, attributs data-loan-id…) : correction du client, des dates,
-//   prolongation → api/loan/update-loan.php.
+//   prolongation → api/loan/update-loan.php ;
+// - « Modifier la date de retour » (« Plus d'actions », attribut data-due-only) : même modification, mais seule la date
+//   de retour est affichée.
 // Client existant ou nouveau, date de sortie (aujourd'hui par défaut), date de retour prévue ou « indéterminée ».
 // Après l'enregistrement, la page est rechargée (statut et historique à jour).
 (() => {
@@ -16,6 +18,7 @@
     const startInput = form.elements["start_date"];
     const dueInput = form.elements["due_date"];
     const dueUnknown = form.querySelector("[data-role='due-unknown']");
+    const loanDetails = form.querySelector("[data-role='loan-details']"); // client et date de sortie
     const saveButton = form.querySelector("[data-role='save']");
     const title = modal.querySelector(".modal-title");
     const createTitle = title.textContent;  // « Prêter « nom de l'objet » », écrit par la page
@@ -69,13 +72,17 @@
         form.classList.remove("was-validated");
         showMessage(null);
         saveButton.disabled = false;
-        title.textContent = loan ? "Modifier le prêt en cours" : createTitle;
+        const dueOnly = loan?.dueOnly !== undefined; // data-due-only : attribut sans valeur, présent ou absent
+        // Masqués mais toujours envoyés avec leurs valeurs actuelles
+        loanDetails.hidden = dueOnly;
+        title.textContent = dueOnly ? "Modifier la date de retour" : loan ? "Modifier le prêt en cours" : createTitle;
         saveButton.textContent = loan ? "Enregistrer" : "Prêter";
 
         if (loan) {
             clientPicker.select(loan.clientId);
             startInput.value = loan.startDate;
-            dueUnknown.checked = !loan.dueDate;  // pas de date prévue → « indéterminée » cochée
+            // Pas de date prévue → « indéterminée » cochée, sauf si on vient justement pour en indiquer une
+            dueUnknown.checked = !loan.dueDate && !dueOnly;
             dueInput.value = loan.dueDate;
         } else {
             clientPicker.select(""); // aucun client choisi (« + Nouveau client » s'il n'y en a aucun)
@@ -132,6 +139,19 @@
     // Une date corrigée efface l'erreur « retour avant la sortie » posée par setCustomValidity
     dueInput.addEventListener("input", () => dueInput.setCustomValidity(""));
     modal.addEventListener("show.bs.modal", reset);
+
+    // Lien « Modifier la date » des cartes de prêt (includes/loan-card.php) : la fiche s'ouvre avec ?date-retour=1
+    // → dialog ouvert directement, comme avec le bouton du menu (transmis à show() : c'est lui, e.relatedTarget)
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("date-retour")) {
+        // Paramètre retiré de l'adresse : recharger la page ou revenir en arrière ne rouvre pas le dialog
+        params.delete("date-retour");
+        history.replaceState(null, "", `${window.location.pathname}?${params}`);
+        const button = document.querySelector("[data-due-only]");
+        if (button) {
+            bootstrap.Modal.getOrCreateInstance(modal).show(button);
+        }
+    }
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         save();

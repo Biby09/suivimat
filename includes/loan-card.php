@@ -2,7 +2,8 @@
 /*
     Carte d'un prêt en cours : photo et nom de l'objet, client, dates, badge d'échéance, boutons « Contrat » (PDF) et « Retour ».
     Utilisée par la page « Prêts en cours » (dashboard/organisation/loans/) et la page d'un client (dashboard/organisation/clients/client.php).
-    Toute la carte mène à la fiche de l'objet ; « Retour » ouvre la fiche avec le dialog de retour (?retour=1).
+    Toute la carte mène à la fiche de l'objet ; « Retour » ouvre la fiche avec le dialog de retour (?retour=1),
+    « Modifier la date » avec le dialog de la date de retour (?date-retour=1).
 
     Variables à définir avant l'inclusion :
     - $loan : Loan (prêt en cours, lu avec le nom et le code de l'objet) ;
@@ -46,6 +47,7 @@ $search = mb_strtolower($loan->getArticleName() . ' ' . $loan->getArticleCode() 
                     <?php if ($loan->getDueDate() !== null): ?>
                         · retour le <?= formatDate($loan->getDueDate()) ?>
                     <?php endif; ?>
+                    <br><a href="<?= $articleUrl ?>&date-retour=1" class="position-relative z-2"><?= $loan->getDueDate() !== null ? 'Modifier la date' : 'Ajouter une date de retour' ?></a>
                 </div>
 
                 <div class="d-flex align-items-center justify-content-between gap-2 mt-2">
