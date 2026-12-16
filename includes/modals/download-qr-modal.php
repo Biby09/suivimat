@@ -31,7 +31,7 @@
                         </div>
                         <div class="form-check">
                             <input class="form-check-input" type="radio" name="mode" id="qr-mode-reprint" value="reprint">
-                            <label class="form-check-label" for="qr-mode-reprint">Réimprimer des codes existants (étiquette abîmée ou perdue)</label>
+                            <label class="form-check-label" for="qr-mode-reprint">Réimprimer des codes existants (étiquette abîmée, perdue ou pas encore utilisée)</label>
                         </div>
                         <div class="ms-4 mt-2" id="reprint-settings" hidden>
                             <div class="form-check">
@@ -43,6 +43,10 @@
                             <div class="form-check">
                                 <input class="form-check-input" type="radio" name="reprint_scope" id="reprint-scope-all" value="all">
                                 <label class="form-check-label" for="reprint-scope-all">Tous les objets enregistrés</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="reprint_scope" id="reprint-scope-unused" value="unused">
+                                <label class="form-check-label" for="reprint-scope-unused">Tous les codes encore inutilisés (pas encore attribués à un objet)</label>
                             </div>
                         </div>
                     </fieldset>

@@ -3,7 +3,8 @@
 // POST : organisation_id, export_type (labels | codes), mode :
 //   new     : object_count nouveaux codes, créés pour l'occasion (nombre entier de feuilles d'étiquettes) ;
 //   reprint : codes existants réimprimés (étiquette abîmée, ancienne adresse…), sans en créer :
-//             reprint_scope = all (tous les objets enregistrés) ou codes (reprint_codes : codes séparés par des espaces / virgules)
+//             reprint_scope = all (tous les objets enregistrés), unused (codes pas encore attribués à un objet)
+//             ou codes (reprint_codes : codes séparés par des espaces / virgules)
 // Planches : sheet_format (A4, A5, Letter ou custom avec sheet_width / sheet_height), label_columns, label_rows.
 // Réponse JSON : { success, url } ; url = adresse du PDF (api/organisation/qr-pdf.php), à ouvrir dans un onglet.
 
@@ -103,6 +104,11 @@ if ($reprint) {
         // Tous les objets enregistrés (pas les codes encore vierges), triés par nom
         $codes = array_map(fn(Article $article) => $article->getCode(),
             $articleManager->searchConfiguredArticles(null, false, null, [], MAX_OBJECTS, 0)['articles']);
+    } elseif (($_POST['reprint_scope'] ?? '') === 'unused') {
+        $codes = $articleManager->getBlankCodes();
+        if (!$codes) {
+            sendError(400, 'Aucun code inutilisé : tous vos codes sont déjà attribués à un objet');
+        }
     } else {
         // « AB12, CD34 ef56 » → ['AB12', 'CD34', 'EF56'] (sans doublons)
         $codes = array_values(array_unique(preg_split('/[\s,;]+/', strtoupper($_POST['reprint_codes'] ?? ''), -1, PREG_SPLIT_NO_EMPTY)));

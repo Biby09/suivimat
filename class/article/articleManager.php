@@ -269,6 +269,17 @@ class ArticleManager
     }
 
     /**
+     * Codes encore inutilisés : générés mais pas encore attribués à un objet, dans l'ordre de leur création.
+     */
+    public function getBlankCodes(): array
+    {
+        $stmt = $this->pdo->prepare("SELECT art_code FROM articles WHERE idx_organisation = :organisation AND art_status = 'Non attribué' ORDER BY id_article");
+        $stmt->execute(['organisation' => $this->organisation->getId()]);
+
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
+    }
+
+    /**
      * Crée $count articles vierges (sans nom ni catégorie), chacun avec un code unique.
      * Retourne la liste des codes créés. Tout ou rien : en cas d'erreur, aucun article n'est créé.
      */
