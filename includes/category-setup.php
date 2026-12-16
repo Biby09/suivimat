@@ -58,4 +58,6 @@
 
     <?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/modals/edit-category-modal.php'; ?>
 </div>
+<!-- category-fields.js avant category-setup.js : les scripts « defer » s'exécutent dans l'ordre de la page -->
+<script src="<?= asset('/scripts/category-fields.js') ?>" defer></script>
 <script src="<?= asset('/scripts/category-setup.js') ?>" defer></script>

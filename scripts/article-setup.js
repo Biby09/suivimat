@@ -70,9 +70,9 @@
         const values = Object.fromEntries([...fieldsContainer.querySelectorAll("input")].map((input) => [input.name.match(/\d+/)[0], input.value]));
 
         categorySelect.length = 1; // garde l'option « Aucune catégorie »
-        categories.forEach((category) => {
-            const parent = categories.find((c) => c.id === category.parent_id);
-            categorySelect.add(new Option(parent ? `${parent.name} › ${category.name}` : category.name, category.id));
+        // Chemin complet, ex. « Stream deck › Accessoire › Support » (scripts/category-fields.js)
+        window.sortCategories(categories).forEach((category) => {
+            categorySelect.add(new Option(window.categoryLabel(category.id, categories), category.id));
         });
         categorySelect.value = selected;
         if (queue.length) {

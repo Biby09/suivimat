@@ -95,10 +95,9 @@
         }
     }
 
-    // « Parent › Enfant » pour les sous-catégories
+    // Chemin complet pour les sous-catégories : « Grand-parent › Parent › Enfant » (scripts/category-fields.js)
     function fullName(category, categories) {
-        const parent = categories.find((c) => c.id === category.parent_id);
-        return parent ? `${parent.name} › ${category.name}` : category.name;
+        return window.categoryLabel(category.id, categories);
     }
 
     // IDs des sous-catégories (directes ou non) : elles ne peuvent pas devenir parentes de la catégorie
@@ -238,7 +237,7 @@
             showMessage("danger", data.message || "Impossible de charger les catégories.", listMessage);
             return null;
         }
-        categories = data.categories;
+        categories = window.sortCategories(data.categories);
         render();
         return categories;
     }
