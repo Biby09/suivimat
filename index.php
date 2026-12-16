@@ -165,7 +165,7 @@ $faq = [
 
         <!-- FAQ : <details> est un bloc dépliable natif du navigateur (pas de JavaScript),
              <summary> est la ligne cliquable qui reste visible -->
-        <section class="home-section pt-0">
+        <section class="home-section pt-0" id="faq">
             <div class="container-fluid home-container">
                 <h2 class="home-title text-center mb-3">Foire aux questions</h2>
                 <div class="home-faq">

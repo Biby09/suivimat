@@ -440,6 +440,28 @@ main.home {
     margin-bottom: 0.5rem;
 }
 
+/* === PAGE CONTACT (contact/index.php) : reprend les classes home-* et about-* === */
+
+// Raisons de nous contacter : un peu d'espace entre chaque bloc
+.contact-reasons li + li {
+    margin-top: 1.5rem;
+}
+
+// Formulaire dans le même cadre arrondi que les cartes de fonctionnalités et la FAQ
+.contact-form-card {
+    padding: 2rem 1.5rem;
+    border: 1px solid $home-faq-border;
+    border-radius: 25px;
+
+    @include media-breakpoint-up(md) {
+        padding: 2.5rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+    }
+}
+
 // Catégories (includes/category-setup.php) : crayon affiché au survol du nom
 .category-setup-edit-icon {
     opacity: 0;
