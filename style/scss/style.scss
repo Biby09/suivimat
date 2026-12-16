@@ -725,12 +725,16 @@ $app-bottom-nav-height: 64px;
 
     // Pages avec en plus une barre d'actions fixée en bas (fiche d'un objet) : place pour les deux
     body.app.has-action-bar {
-        padding-bottom: calc(#{$app-bottom-nav-height} + 4.5rem + env(safe-area-inset-bottom));
+        padding-bottom: calc(#{$app-bottom-nav-height} + 5.25rem + env(safe-area-inset-bottom));
     }
 
     // Barre d'actions de la fiche d'un objet : posée sur la barre de navigation, au lieu du bas de l'écran
     .article-action-bar {
         bottom: calc(#{$app-bottom-nav-height} + env(safe-area-inset-bottom));
+        // Derrière la barre de navigation, dont le bouton « Scanner » dépasse vers le haut…
+        z-index: $zindex-fixed - 1;
+        // … et un peu d'espace sous les boutons, pour que ce rond ne les recouvre pas
+        padding-bottom: 0.75rem;
     }
 }
 
