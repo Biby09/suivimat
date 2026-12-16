@@ -74,12 +74,8 @@ $navbar-padding-y: 1rem;
 
 // 3. Styles personnalisés du projet
 
-/* Bandeau « en cours de développement » (includes/header.php), affiché sur ordinateur seulement :
-   à retirer avec sa hauteur au lancement */
-$dev-banner-height: 28px;
-// Hauteur du header fixe du site public (includes/header.php) : sans le bandeau sur mobile, avec sur ordinateur
+// Hauteur du header fixe du site public (includes/header.php)
 $header-height: 68px;
-$header-height-lg: $header-height + $dev-banner-height;
 // Hauteur du header fixe de l'application (includes/app-header.php, pages avec <body class="app">), menu burger fermé
 $app-header-height: 79px;
 
@@ -87,10 +83,6 @@ $app-header-height: 79px;
 // Utilisée pour décaler le contenu sous le header et placer les éléments « sticky » : var(--header-height)
 :root {
     --header-height: #{$header-height};
-
-    @include media-breakpoint-up(lg) {
-        --header-height: #{$header-height-lg};
-    }
 }
 
 body.app {
@@ -124,15 +116,6 @@ body.app {
 // Application : un peu moins d'espace sous le header que sur le site public (40px)
 .app main {
     margin-top: map-get($spacers, 2) !important;
-}
-
-.dev-banner {
-    height: $dev-banner-height;
-    line-height: $dev-banner-height;
-    font-size: 0.8rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 // Footer toujours en bas de l'écran, même si la page est courte : body est une colonne flex d'au moins la hauteur
