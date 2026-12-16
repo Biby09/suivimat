@@ -105,24 +105,66 @@ function parseOptionalEmail(string $text): string|false|null
 }
 
 /**
- * Envoie un e-mail en texte brut (UTF-8). $replyTo : adresse à laquelle « Répondre » écrira.
- * En local (localhost), l'e-mail n'est PAS envoyé : il est écrit dans le journal d'erreurs de PHP (error_log),
- * pour tester sans écrire à de vraies personnes. Renvoie true si l'envoi (ou l'écriture locale) a réussi.
+ * Envoie un e-mail en HTML, avec une version texte brut de secours, par SMTP avec PHPMailer (Composer, dossier vendor/).
+ * Variables d'environnement : SMTP_HOST, SMTP_PORT (465 par défaut, ou 587), SMTP_USER, SMTP_PASSWORD et, facultatif,
+ * MAIL_FROM (adresse d'expéditeur, SMTP_USER par défaut). $content : titre, paragraphes, bouton…
+ * (clés décrites dans includes/mail-template.php). $replyTo : adresse à laquelle « Répondre » écrira (plusieurs possibles, séparées par des virgules).
+ * En local (localhost), l'e-mail n'est PAS envoyé : sa version texte est écrite dans le journal d'erreurs de PHP
+ * (error_log), pour tester sans écrire à de vraies personnes. Renvoie true si l'envoi (ou l'écriture locale) a réussi.
  */
-function sendMail(string $to, string $subject, string $body, ?string $replyTo = null): bool
+function sendMail(string $to, string $subject, array $content, ?string $replyTo = null): bool
 {
-    // Retours à la ligne interdits dans les en-têtes : sinon on pourrait y injecter d'autres destinataires
-    $replyTo = $replyTo !== null ? str_replace(["\r", "\n"], '', $replyTo) : null;
-    $headers = "Content-Type: text/plain; charset=UTF-8\r\n" . ($replyTo ? "Reply-To: $replyTo\r\n" : '');
-    // Sujet encodé (=?UTF-8?B?…?=) : les accents s'affichent correctement dans les messageries
-    $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/includes/mail-template.php';
+    $text = renderMailText($content);
 
     if (in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1'], true)) {
-        error_log("[sendMail local, non envoyé] À : $to | Sujet : $subject | Répondre à : $replyTo\n$body");
+        error_log("[sendMail local, non envoyé] À : $to | Sujet : $subject | Répondre à : $replyTo\n$text");
         return true;
     }
 
-    return mail($to, $encodedSubject, $body, $headers);
+    $host = getenv('SMTP_HOST');
+    $user = getenv('SMTP_USER');
+    $password = getenv('SMTP_PASSWORD');
+    if (!$host || !$user || !$password) {
+        error_log('Configuration SMTP manquante : e-mail non envoyé');
+        return false;
+    }
+
+    // Chargé ici et non en haut du fichier : seules les pages qui envoient un e-mail en ont besoin
+    require_once $_SERVER['DOCUMENT_ROOT'] . '/vendor/autoload.php';
+
+    // true : PHPMailer lance une exception en cas d'erreur (au lieu de renvoyer false)
+    $mail = new PHPMailer\PHPMailer\PHPMailer(true);
+
+    try {
+        $mail->isSMTP();
+        $mail->Host = $host;
+        $mail->Port = (int) (getenv('SMTP_PORT') ?: 465);
+        $mail->SMTPAuth = true;
+        $mail->Username = $user;
+        $mail->Password = $password;
+        // Connexion toujours chiffrée : dès le début sur le port 465 (SMTPS), juste après la connexion sinon (STARTTLS)
+        $mail->SMTPSecure = $mail->Port === 465 ? $mail::ENCRYPTION_SMTPS : $mail::ENCRYPTION_STARTTLS;
+        $mail->Timeout = 10; // secondes : la page ne reste pas bloquée si le serveur d'e-mails ne répond pas
+        $mail->CharSet = $mail::CHARSET_UTF8;
+        $mail->Encoding = $mail::ENCODING_BASE64; // accents et longues lignes passent sans être abîmés
+
+        $mail->setFrom(getenv('MAIL_FROM') ?: $user, 'SuiviMat');
+        $mail->addAddress($to);
+        foreach (array_filter(array_map('trim', explode(',', $replyTo ?? ''))) as $address) {
+            $mail->addReplyTo($address);
+        }
+
+        $mail->isHTML();
+        $mail->Subject = $subject;
+        $mail->Body = renderMailHtml($content);
+        $mail->AltBody = $text; // affiché par les messageries qui ne lisent pas le HTML
+
+        return $mail->send();
+    } catch (PHPMailer\PHPMailer\Exception $exception) {
+        error_log('E-mail non envoyé : ' . $exception->getMessage());
+        return false;
+    }
 }
 
 // Initialisation des managers principaux

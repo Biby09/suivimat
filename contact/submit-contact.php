@@ -18,8 +18,12 @@ if (!$email || empty($subject) || empty($message)) {
     exit;
 }
 
-$message_content = "Nom : $name\nEmail : $email\n\n Objet: $subject\nMessage :\n$message";
-
-$success = mail('webmaster@florianlovis.ch', $subject, $message_content, "Reply-To: $email\r\n");
+$success = sendMail('webmaster@florianlovis.ch', $subject, [ // config/init.php
+    'title' => 'Nouveau message de contact',
+    'intro' => 'Un message a été envoyé depuis la page Contact :',
+    'message' => $message,
+    'details' => ['Nom' => $name, 'E-mail' => $email, 'Sujet' => $subject],
+    'outro' => 'Répondez directement à cet e-mail pour lui écrire.',
+], $email);
 
 echo json_encode(["success" => $success]);

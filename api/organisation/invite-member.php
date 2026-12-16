@@ -56,9 +56,14 @@ $dashboardUrl = ($isHttps ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . '/
 sendMail(
     $invitee->getEmail(),
     'Invitation à rejoindre ' . $organisation->getName() . ' sur SuiviMat',
-    "Bonjour " . $invitee->getFirstname() . ",\n\n"
-        . $user->getFullname() . " vous invite à rejoindre l'organisation « " . $organisation->getName() . " » sur SuiviMat.\n\n"
-        . "Connectez-vous pour accepter ou refuser l'invitation : " . $dashboardUrl . "\n",
+    [
+        'title' => 'Invitation à rejoindre ' . $organisation->getName(),
+        'greeting' => 'Bonjour ' . $invitee->getFirstname() . ',',
+        'intro' => $user->getFullname() . ' vous invite à rejoindre l\'organisation « ' . $organisation->getName() . ' » sur SuiviMat. '
+            . 'Connectez-vous pour accepter ou refuser l\'invitation.',
+        'button' => ['label' => 'Voir l\'invitation', 'url' => $dashboardUrl],
+        'signature' => 'L\'équipe SuiviMat',
+    ],
     $user->getEmail()
 );
 

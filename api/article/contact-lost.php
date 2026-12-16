@@ -69,19 +69,25 @@ $isHttps = !empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !
 $articleUrl = ($isHttps ? 'https://' : 'http://') . $_SERVER['HTTP_HOST'] . '/dashboard/organisation/article/?article_id=' . $article->getId();
 
 $subject = 'Objet perdu retrouvé : ' . $article->getName() . ' (' . $article->getCode() . ')';
-$body = "Bonjour,\n\n"
-    . "Quelqu'un a scanné le code QR de l'objet perdu « " . $article->getName() . " » (" . $article->getCode() . ") "
-    . "de l'organisation « " . $organisation->getName() . " » et vous a écrit :\n\n"
-    . $message . "\n\n"
-    . "Nom : " . ($name !== '' ? $name : '(non indiqué)') . "\n"
-    . "E-mail : " . $email . "\n"
-    . "Téléphone : " . ($phone !== '' ? $phone : '(non indiqué)') . "\n\n"
-    . "Répondez directement à cet e-mail pour lui écrire.\n"
-    . "Fiche de l'objet : " . $articleUrl . "\n";
+$content = [
+    'title' => 'Objet perdu retrouvé',
+    'greeting' => 'Bonjour,',
+    'intro' => 'Quelqu\'un a scanné le code QR de l\'objet perdu « ' . $article->getName() . ' » (' . $article->getCode() . ') '
+        . 'de l\'organisation « ' . $organisation->getName() . ' » et vous a écrit :',
+    'message' => $message,
+    'details' => [
+        'Nom' => $name !== '' ? $name : '(non indiqué)',
+        'E-mail' => $email,
+        'Téléphone' => $phone !== '' ? $phone : '(non indiqué)',
+    ],
+    'button' => ['label' => 'Voir la fiche de l\'objet', 'url' => $articleUrl],
+    'outro' => 'Répondez directement à cet e-mail pour lui écrire.',
+    'signature' => 'L\'équipe SuiviMat',
+];
 
 $sent = 0;
 foreach ($recipients as $recipient) {
-    if (sendMail($recipient, $subject, $body, $email)) { // config/init.php
+    if (sendMail($recipient, $subject, $content, $email)) { // config/init.php
         $sent++;
     }
 }

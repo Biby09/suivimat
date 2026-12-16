@@ -10,7 +10,7 @@
         SERVER_NAME=localhost php cron/send-loan-reminders.php
     Exemple de configuration cron chez l'hébergeur (tous les jours à 8 h) :
         0 8 * * * cd /chemin/du/site && php cron/send-loan-reminders.php
-    En production, les identifiants de la base doivent être disponibles en variables d'environnement (DB_HOST, DB_NAME…),
+    En production, les identifiants de la base doivent être disponibles en variables d'environnement (DB_HOST, DB_NAME, SMTP_HOST…),
     comme pour le site (config/init.php).
 */
 
@@ -49,13 +49,20 @@ $sent = 0;
 foreach ($loans as $loan) {
     // « Répondre » écrit aux membres de l'organisation (plusieurs adresses séparées par des virgules)
     $replyTo = implode(', ', $userManager->getEmailsOfOrganisation((int) $loan['id_organisation']));
-    $body = "Bonjour " . $loan['cli_firstname'] . ",\n\n"
-        . "Petit rappel : l'objet « " . $loan['art_name'] . " » (" . $loan['art_code'] . ") prêté par " . $loan['org_name']
-        . " est à rendre le " . formatDate($loan['lo_due_date']) . ".\n\n"
-        . "Si vous avez besoin de le garder plus longtemps, répondez simplement à cet e-mail.\n\n"
-        . "Merci et à bientôt,\n" . $loan['org_name'] . "\n";
+    $content = [
+        'title' => 'Rappel de retour',
+        'greeting' => 'Bonjour ' . $loan['cli_firstname'] . ',',
+        'intro' => 'Petit rappel : un objet prêté par ' . $loan['org_name'] . ' est bientôt à rendre.',
+        'details' => [
+            'Objet' => $loan['art_name'],
+            'Code' => $loan['art_code'],
+            'À rendre le' => formatDate($loan['lo_due_date']),
+        ],
+        'outro' => 'Si vous avez besoin de le garder plus longtemps, répondez simplement à cet e-mail.',
+        'signature' => $loan['org_name'],
+    ];
 
-    if (sendMail($loan['cli_email'], 'Rappel : retour de « ' . $loan['art_name'] . ' » le ' . formatDate($loan['lo_due_date']), $body, $replyTo ?: null)) {
+    if (sendMail($loan['cli_email'], 'Rappel : retour de « ' . $loan['art_name'] . ' » le ' . formatDate($loan['lo_due_date']), $content, $replyTo ?: null)) {
         $markSent->execute(['loan' => $loan['id_loan']]);
         $sent++;
     } else {
